@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early childhood product framework — 0 to 6 years</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF9F6; --ink:#12263A; --ink-soft:#4A5A6A; --muted:#8B897F;
+  --card:#FFFFFF; --line:#E8E4DB; --line-strong:#D7D2C6;
+  --btn-active-bg:#12263A; --btn-active-ink:#FBFAF7;
+  --dom:#1F5FA8; --dom-bg:#E9F1FB;
+  --mile:#5B4BB0; --mile-bg:#ECEAF8;
+  --ped:#6B6459; --ped-bg:#F1EEE7;
+  --hi:#2F7D46; --hi-bg:#E7F1E7;
+  --med:#96610F; --med-bg:#F7EEDD;
+  --gapbg:#FBF3E6;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#14171C; --ink:#ECEAE4; --ink-soft:#AAB0B8; --muted:#7C828B;
+  --card:#1B1F26; --line:#2A2F38; --line-strong:#3A414B;
+  --btn-active-bg:#ECEAE4; --btn-active-ink:#14171C;
+  --dom:#93BEEF; --dom-bg:#16273D;
+  --mile:#BBB1EE; --mile-bg:#231F34;
+  --ped:#BCB5A9; --ped-bg:#262420;
+  --hi:#8FD0A0; --hi-bg:#16281C;
+  --med:#E6BB7A; --med-bg:#2B2313;
+  --gapbg:#2B2313;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--dom)}
+
+header{padding:40px 0 22px}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(26px,4.2vw,38px);line-height:1.08;letter-spacing:-.01em;margin:0 0 12px;color:var(--ink)}
+.lede{font-size:16px;color:var(--ink-soft);max-width:60ch;margin:0 0 14px;line-height:1.6}
+.honesty{font-size:13.5px;color:var(--muted);max-width:64ch;line-height:1.55;border-left:2px solid var(--line-strong);padding:2px 0 2px 14px;border-radius:0}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.theme-btn{flex:none;font-family:var(--sans);font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line-strong);
+  border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.theme-btn:hover{border-color:var(--ink)}
+
+.controls{position:sticky;top:0;z-index:20;background:var(--paper);
+  padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:8px;transition:background .25s}
+.controls-inner{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.search{position:relative;flex:1 1 240px;min-width:200px}
+.search input{width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--card);
+  border:1px solid var(--line-strong);border-radius:10px;padding:9px 12px 9px 34px}
+.search input::placeholder{color:var(--muted)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--muted);fill:none}
+select{font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--card);
+  border:1px solid var(--line-strong);border-radius:10px;padding:9px 30px 9px 12px;cursor:pointer;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B897F' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat:no-repeat;background-position:right 10px center}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden}
+.seg button{font-family:var(--sans);font-size:13px;color:var(--ink-soft);background:transparent;border:0;
+  border-right:1px solid var(--line-strong);padding:9px 13px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--btn-active-bg);color:var(--btn-active-ink);font-weight:500}
+.ghost{font-family:var(--sans);font-size:13px;color:var(--ink-soft);background:transparent;border:0;padding:9px 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ghost:hover{color:var(--ink)}
+.count-out{font-size:13px;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+.flabel{font-size:13px;color:var(--ink-soft);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center;font-size:13px;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:14px 0 6px}
+.legend .lt{font-weight:500;color:var(--ink)}
+.litem{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.legend .chip,.legend .c-conv{cursor:default}
+
+.band{padding:26px 0 6px}
+.bh{display:flex;align-items:center;gap:16px}
+.bh .age{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
+.bh .rule{flex:1;height:1px;background:var(--line-strong)}
+.bh .bcount{font-size:12px;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.bwin{font-size:13px;color:var(--ink-soft);margin:8px 0 0;max-width:78ch;line-height:1.5}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;
+  display:flex;flex-direction:column;transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-2px);border-color:var(--line-strong)}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:9px}
+.pname{font-size:15px;font-weight:600;color:var(--ink);line-height:1.32}
+.rationale{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin:9px 0 11px}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;padding:3px 9px;border-radius:7px;line-height:1.4;white-space:nowrap}
+.c-mile{background:var(--mile-bg);color:var(--mile);white-space:normal}
+.c-dom{background:var(--dom-bg);color:var(--dom)}
+.c-dom2{background:transparent;border:1px solid var(--dom);color:var(--dom)}
+.c-ped{background:var(--ped-bg);color:var(--ped)}
+.c-conv{font-size:11.5px;padding:3px 9px;border-radius:7px;font-weight:500;white-space:nowrap;flex:none}
+.c-hi{background:var(--hi-bg);color:var(--hi)}
+.c-med{background:var(--med-bg);color:var(--med)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:11px;padding-left:11px;border-left:2px solid var(--line-strong);border-radius:0}
+
+/* Deep-dive layout + in-card market section */
+.dd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,480px));gap:16px;margin-top:18px}
+.card-dd:hover{transform:none;border-color:var(--line-strong)}
+.mkt-toggle{display:flex;align-items:center;gap:9px;width:100%;margin-top:13px;background:var(--paper);
+  border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px;cursor:pointer;
+  font-family:var(--sans);font-size:13.5px;color:var(--ink);text-align:left;transition:border-color .15s}
+.mkt-toggle:hover{border-color:var(--ink)}
+.mkt-toggle .mt-title{font-family:var(--serif);font-weight:500;font-size:14.5px}
+.mkt-toggle .mt-pill{font-size:10.5px;color:var(--med);background:var(--med-bg);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.mkt-toggle .chev{margin-left:auto;flex:none;color:var(--muted);transition:transform .18s ease}
+.card-dd.open .mkt-toggle{border-radius:10px 10px 0 0}
+.card-dd.open .mkt-toggle .chev{transform:rotate(180deg)}
+.mkt{display:none;margin-top:0;background:var(--card);border:1px solid var(--line-strong);border-top:0;
+  border-radius:0 0 10px 10px;padding:4px 13px 13px}
+.card-dd.open .mkt{display:block}
+.mkt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.mkt-title{font-family:var(--serif);font-weight:500;font-size:15.5px;color:var(--ink)}
+.mkt-pill{font-size:11px;color:var(--med);background:var(--med-bg);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.mkt-sub{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:15px 0 8px}
+.brand-list{display:flex;flex-direction:column;gap:7px}
+.brow{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.brow:hover,.brow:focus-within{border-color:var(--line-strong)}
+.brow-main{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;line-height:1.35}
+.brow-main a{color:var(--dom);text-decoration:none;font-weight:500}
+.brow-main a:hover{text-decoration:underline}
+.badge{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--hi);background:var(--hi-bg);border-radius:999px;padding:2px 7px;font-weight:600}
+.brow-price{text-align:right;white-space:nowrap;font-size:13px}
+.brow-price b{font-weight:600;color:var(--ink)}
+.brow-price .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.tip{position:absolute;left:10px;right:10px;top:calc(100% + 5px);z-index:6;
+  background:var(--ink);color:var(--paper);font-size:12px;line-height:1.5;border-radius:8px;padding:9px 11px;
+  box-shadow:0 8px 26px rgba(0,0,0,.20);opacity:0;visibility:hidden;transform:translateY(-3px);
+  transition:opacity .13s ease,transform .13s ease}
+.brow:hover .tip,.brow:focus-within .tip{opacity:1;visibility:visible;transform:translateY(0)}
+.mkt-hint{font-size:11.5px;color:var(--muted);font-style:italic;margin:8px 2px 2px}
+.mkt-note{font-size:12.5px;color:var(--ink-soft);line-height:1.55;background:var(--card);
+  border:1px dashed var(--line-strong);border-radius:9px;padding:10px 12px;margin:13px 0 2px}
+.mkt-note b{color:var(--ink);font-weight:600}
+.tiers{display:flex;flex-direction:column;gap:7px}
+.tier{font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+.tier .tier-lab{font-weight:600;color:var(--ink)}
+.gapbox{background:var(--gapbg);border-radius:10px;padding:12px 13px;margin-top:14px}
+.gap-title{font-weight:600;font-size:13px;color:var(--med);margin-bottom:6px}
+.gapbox p{font-size:12.5px;line-height:1.55;color:var(--ink-soft);margin:0 0 8px}
+.gapbox p:last-child{margin-bottom:0}
+.mkt-caveat{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:12px}
+
+.empty{text-align:center;color:var(--muted);font-size:15px;padding:64px 20px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 48px;color:var(--muted);font-size:12.5px;line-height:1.6;max-width:80ch}
+
+.mt{margin-top:2px}
+@media (max-width:560px){
+  header{padding:28px 0 18px}
+  .grid{grid-template-columns:1fr}
+  .count-out{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+:focus-visible{outline:2px solid var(--dom);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <div>
+        <p class="kicker">Product framework · ages 0–6</p>
+        <h1>What to build for each developmental stage</h1>
+        <p class="lede">Every product mapped to the milestone it supports, the domains it touches, the pedagogy it draws on, and an honest reason to use it. Scroll from birth through age six; filter to find what fits.</p>
+        <p class="honesty">These are supports for a child’s natural development and curiosity — not a way to get ahead. The strongest evidence is for a warm, talkative caregiver and everyday play; good materials simply invite that.</p>
+      </div>
+      <button class="theme-btn" id="theme" aria-label="Toggle light or dark theme">
+        <svg id="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+</div>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="controls-inner">
+      <div class="search">
+        <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+        <input id="q" type="search" placeholder="Search products, milestones, rationale" aria-label="Search products">
+      </div>
+      <select id="ageband" aria-label="Filter by age group">
+        <option value="">All ages</option>
+        <option value="0-6">0–6 months</option>
+        <option value="6-12">6–12 months</option>
+        <option value="12-18">12–18 months</option>
+        <option value="18-24">18–24 months</option>
+        <option value="2-3">2–3 years</option>
+        <option value="3-4">3–4 years</option>
+        <option value="4-6">4–6 years</option>
+      </select>
+      <select id="domain" aria-label="Filter by domain">
+        <option value="">All domains</option>
+        <option>Cognitive</option><option>Fine motor</option><option>Gross motor</option>
+        <option>Language</option><option>Social-emotional</option><option>Sensory</option>
+        <option>Practical life</option><option>Creative</option>
+      </select>
+      <select id="pedagogy" aria-label="Filter by pedagogy">
+        <option value="">All pedagogies</option>
+        <option>Montessori</option><option>Pikler</option><option>Reggio</option><option>Waldorf</option>
+        <option>HighScope</option><option>Froebel</option><option>Anji</option>
+        <option>Open-ended</option><option>Academic</option>
+      </select>
+      <span class="flabel">Conviction</span>
+      <div class="seg" role="group" aria-label="Filter by conviction">
+        <button data-conv="" class="on">All</button>
+        <button data-conv="High">High</button>
+        <button data-conv="Medium">Medium</button>
+      </div>
+      <button class="ghost" id="reset">Reset</button>
+      <span class="count-out" id="countOut"></span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="legend" aria-hidden="true">
+    <span class="lt">How to read the tags:</span>
+    <span class="litem"><span class="chip c-dom">Filled</span> = primary domain</span>
+    <span class="litem"><span class="chip c-dom2">Outline</span> = secondary domain</span>
+    <span class="litem"><span class="chip c-mile">Purple</span> = milestone / window</span>
+    <span class="litem"><span class="chip c-ped">Grey</span> = pedagogy</span>
+    <span class="litem"><span class="c-conv c-hi">High</span> / <span class="c-conv c-med">Medium</span> = conviction</span>
+  </div>
+  <main id="app"></main>
+  <footer>
+    Derived from the Early Childhood Development Framework. Milestone ages are approximate — verify against the current CDC (2022) and WHO guidance before publishing. Sensitive periods are windows where learning comes more easily, not deadlines; only binocular vision and first-language phonology are true critical periods. Conviction reflects the strength of cross-pedagogy consensus and the business case, not a promise about any individual child.
+  </footer>
+</div>
+
+<script>
+const BANDS = [
+  {k:"0-6",  age:"0–6 months",  win:"Vision, attachment, and the foundations of speech-sound perception."},
+  {k:"6-12", age:"6–12 months", win:"Speech-sound perception commits; joint attention and the motor cascade."},
+  {k:"12-18",age:"12–18 months",win:"Order and routine, first symbolic thought, and refinement of the hand."},
+  {k:"18-24",age:"18–24 months",win:"Vocabulary acceleration, small-object focus, and movement refinement."},
+  {k:"2-3",  age:"2–3 years",   win:"Language as a thinking tool, early self-regulation, and social play."},
+  {k:"3-4",  age:"3–4 years",   win:"Pre-literacy, number sense, executive function, and theory of mind."},
+  {k:"4-6",  age:"4–6 years",   win:"Reading and maths foundations, executive function, and friendship."}
+];
+
+const P = [
+  {b:"0-6",n:"High-contrast cards & soft cloth books",m:"Vision · attention",p:"Sensory",s:["Cognitive"],g:["Montessori","Open-ended"],c:"High",r:"Newborn vision favours edges and contrast; tracking builds visual attention."},
+  {b:"0-6",n:"Montessori mobile set",m:"Visual development",p:"Sensory",s:["Cognitive"],g:["Montessori"],c:"Medium",r:"Sequenced visual complexity (Munari → Octahedron → Gobbi → Dancers) matches maturing vision."},
+  {b:"0-6",n:"Unbreakable floor mirror",m:"Self-recognition · tummy time",p:"Sensory",s:["Social-emotional","Gross motor"],g:["Montessori","Pikler"],c:"Medium",r:"Face gazing, and it motivates head-lifting during tummy time."},
+  {b:"0-6",n:"Grasping rattles, rings & natural teethers",m:"Palmar grasp · mouthing",p:"Fine motor",s:["Sensory"],g:["Montessori","Open-ended"],c:"Medium",r:"First voluntary grasp and oral exploration are primary learning modes.",note:"Mouth-safe materials essential."},
+  {b:"0-6",n:"Movement mat / firm play space",m:"Freedom of movement",p:"Gross motor",s:[],g:["Pikler"],c:"Medium",r:"Floor freedom lets motor milestones unfold in their own order."},
+  {b:"0-6",n:"Non-restrictive tummy-time support",m:"Head and neck control",p:"Gross motor",s:[],g:["Pikler"],c:"Medium",r:"Builds strength for rolling and reaching; counters reduced prone time.",note:"Position as non-restrictive — not a container."},
+
+  {b:"6-12",n:"Object-permanence box",m:"Object permanence",p:"Cognitive",s:["Fine motor"],g:["Montessori"],c:"High",r:"Makes ‘hidden things still exist’ concrete.",mkt:{india:[{name:"Ariro — arirotoys.com",url:"https://arirotoys.com/products/the-ultimate-permanence-box-set",price:"₹1,500–₹2,200",sub:"German beech",tip:"Uncoated German beech — safe to mouth. The ‘Ultimate’ set adds a coin slot and shape lid as a progression."},{name:"Shumee — shumee.in",url:"https://www.shumee.in/search?q=object+permanence",price:"~₹1,200–₹1,800",sub:"natural wood",tip:"Natural wood, non-toxic paints; often bundled inside Montessori kits."},{name:"Amazon.in — generic wooden",url:"https://www.amazon.in/s?k=montessori+object+permanence+box",price:"₹700–₹1,200",sub:"quality varies",tip:"Wide range; cheaper units use thin ply, rough edges and a sticky drawer — check wood and finish."}],us:[{name:"Adena Montessori",url:"https://www.amazon.com/s?k=adena+montessori+object+permanence+box",price:"~$22",sub:"≈ ₹2,100"},{name:"Fisher-Price (AMS seal)",url:"https://www.amazon.com/s?k=fisher+price+object+permanence+box",price:"~$20",sub:"≈ ₹1,900"},{name:"Montessori & Me",url:"https://www.amazon.com/s?k=montessori+and+me+object+permanence+box",price:"~$25",sub:"≈ ₹2,400"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"Montessori-focused D2C stores (arirotoys.com, shumee.in) plus Amazon.in and Flipkart, and it is often bundled into Montessori ‘kits’. The best-finished boxes are usually D2C, not the cheapest marketplace listings.",tiers:[{lab:"Below ₹700 (IN):",txt:"thin-ply or plastic; rough edges, ill-fitting drawer — skip."},{lab:"₹700–₹1,200 (IN):",txt:"decent marketplace wooden boxes; check wood and finish before buying."},{lab:"₹1,500–₹2,200 (IN):",txt:"D2C hardwood — Ariro (German beech, chew-safe), Shumee; smoother, safer, longer-lived."},{lab:"$18–$28 (US):",txt:"Adena, Fisher-Price (AMS seal), Montessori & Me — hardwood, certified, big review base."}],gapTitle:"India gap → the opening",gap:["The concept is well covered, but quality is bimodal: cheap ply boxes that disappoint, or premium D2C. A certified, chew-safe hardwood box at a fair ₹800–₹1,200 — with a drawer that actually glides — is thinly served.","Strongest wedge: sell it as a staged set (ball box → coin slot → shape lid) so one purchase grows across 6–18 months, rather than a single-use object."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"6-12",n:"Nesting & stacking cups",m:"Cause-effect · size/seriation",p:"Fine motor",s:["Cognitive"],g:["Froebel","Open-ended"],c:"High",r:"Fill-and-empty and size ordering — huge play range for very low cost.",mkt:{india:[{name:"R for Rabbit — rforrabbit.com",url:"https://rforrabbit.com/",price:"₹400–₹700",sub:"BPA-free plastic",tip:"BPA-free plastic, rounded edges; bright colours, budget-friendly."},{name:"Little's",url:"https://www.amazon.in/s?k=littles+stacking+cups",price:"₹250–₹500",sub:"plastic",tip:"Plastic nesting/stacking cups; very common, low cost."},{name:"Shumee — shumee.in",url:"https://www.shumee.in/search?q=stacking+cups",price:"₹600–₹900",sub:"wooden/eco",tip:"Wooden version — nicer materials, higher price; stacks, nests, sorts."}],us:[{name:"Fisher-Price Stack & Roll",url:"https://www.amazon.com/s?k=fisher+price+stack+roll+cups",price:"~$8",sub:"≈ ₹760"},{name:"The First Years",url:"https://www.amazon.com/s?k=the+first+years+stacking+cups",price:"~$6",sub:"≈ ₹570"},{name:"Sassy / Munchkin",url:"https://www.amazon.com/s?k=sassy+stacking+cups",price:"~$10",sub:"≈ ₹950"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"A true commodity — sold everywhere: Amazon.in, Flipkart, FirstCry, JioMart, and brand D2C. Plastic dominates; wooden is a small premium niche.",tiers:[{lab:"₹200–₹400 (IN):",txt:"generic/branded plastic (Little's, R for Rabbit) — perfectly functional."},{lab:"₹400–₹700 (IN):",txt:"better plastic sets with extra play (bath, sort, count)."},{lab:"₹600–₹900 (IN):",txt:"wooden/eco versions (Shumee) — premium finish."},{lab:"$6–$15 (US):",txt:"Fisher-Price, The First Years — cheap, safe, ubiquitous."}],gapTitle:"India gap → the opening",gap:["Hard to differentiate — the concept is cheap and everywhere. Don't build the business to win this category; stock it as a low-price staple.","Only real edge: a genuinely better multi-use set (stack / nest / sort / bath) in safe materials at ₹300–₹500 — or fold cups into a curated kit rather than selling them alone."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"6-12",n:"Treasure basket / heuristic play",m:"Multi-sensory exploration",p:"Sensory",s:["Cognitive","Language"],g:["Reggio","Open-ended"],c:"Medium",r:"Varied natural and household objects invite full-sense exploration.",mkt:{india:[{name:"Etsy / Instagram makers",url:"https://www.etsy.com/in-en/search?q=treasure+basket+baby",price:"₹800–₹2,500",sub:"curated, variable",tip:"Curated natural objects (wood, metal, fibre); quality and safety vary by seller."},{name:"Amazon.in — wooden sensory set",url:"https://www.amazon.in/s?k=heuristic+play+wooden+set",price:"₹600–₹1,500",sub:"proxy, not purpose-built",tip:"No true ‘treasure basket’ brand yet; the closest are wooden sensory/heuristic sets."}],us:[{name:"Etsy makers (curated)",url:"https://www.etsy.com/search?q=treasure+basket+montessori",price:"$25–$60",sub:"≈ ₹2,400–₹5,700"},{name:"Amazon.com — heuristic set",url:"https://www.amazon.com/s?k=heuristic+play+treasure+basket",price:"~$30",sub:"≈ ₹2,850"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"Barely branded in India — this is a DIY category (parents assemble household and natural objects), with a few Instagram/Etsy makers. No retailer owns it.",tiers:[{lab:"DIY (IN):",txt:"free–₹500 — a basket plus safe household/natural objects; what most Montessori parents actually do."},{lab:"₹600–₹1,500 (IN):",txt:"curated wooden ‘sensory/heuristic’ sets as a proxy; not purpose-built baskets."},{lab:"₹800–₹2,500 (IN):",txt:"small-maker curated baskets (Etsy/Instagram) — variable quality."},{lab:"$25–$60 (US):",txt:"curated maker / Montessori-shop baskets — the DIY spirit, packaged."}],gapTitle:"India gap → the opening",gap:["Big, clean white space. There is essentially no trusted, branded ‘treasure basket’ in India — yet it is a core 6–12 month heuristic-play staple.","Opportunity: a curated, safety-checked natural-objects basket (wood, metal, fibre, stone) with a short parent guide, at ₹600–₹1,200 — an easy hero SKU and a strong gift, with almost no direct competitor."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"6-12",n:"Child-agent cause-effect toys",m:"Cause and effect",p:"Cognitive",s:["Fine motor"],g:["Open-ended"],c:"Medium",r:"The child is the actor — better than lights and sounds doing the work.",mkt:{india:[{name:"Skola / Funskool",url:"https://www.amazon.in/s?k=skola+toys",price:"₹700–₹1,500",sub:"wooden, child-active",tip:"Wooden, child-active ball-drop and knock toys; Funskool's Montessori-leaning line."},{name:"Shumee — shumee.in",url:"https://www.shumee.in/search?q=ball+drop",price:"₹600–₹1,200",sub:"wooden",tip:"Wooden ball-drop and pound benches; the child powers the action."},{name:"Amazon.in — generic pop-up",url:"https://www.amazon.in/s?k=wooden+ball+drop+toy+baby",price:"₹400–₹1,000",sub:"often battery",tip:"Many are battery / light-and-sound (passive) — prefer child-active wooden ones."}],us:[{name:"Fisher-Price (poppin')",url:"https://www.amazon.com/s?k=fisher+price+poppin+toy",price:"~$15",sub:"≈ ₹1,400"},{name:"HABA ball track (premium)",url:"https://www.amazon.com/s?k=haba+ball+track",price:"$40+",sub:"≈ ₹3,800+"},{name:"Melissa & Doug",url:"https://www.amazon.com/s?k=melissa+doug+pound+roll",price:"~$20",sub:"≈ ₹1,900"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"Split market: cheap battery ‘activity’ toys on the marketplaces vs child-active wooden ball-runs from D2C (Skola, Shumee) and premium imports (HABA).",tiers:[{lab:"₹400–₹800 (IN):",txt:"mostly battery/electronic pop-ups — passive; the toy does the work."},{lab:"₹700–₹1,500 (IN):",txt:"child-active wooden ball-drop / knock benches (Skola, Shumee) — the developmental pick."},{lab:"Premium (IN/US):",txt:"HABA-style wooden ball tracks — beautiful, pricey, long play life."},{lab:"$15–$45 (US):",txt:"Fisher-Price (budget) through HABA (premium ball tracks)."}],gapTitle:"India gap → the opening",gap:["The affordable end is dominated by passive battery toys; the child-active wooden segment is thinner and pricier.","Wedge: a well-priced, child-powered wooden ball-drop / roll at ₹600–₹1,000 — marketed explicitly on ‘the child is the actor, not the batteries’."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"6-12",n:"First board books (photos, faces)",m:"Joint attention · vocabulary",p:"Language",s:["Social-emotional"],g:["Open-ended"],c:"High",r:"Pulls the adult into serve-and-return; naming builds vocabulary.",mkt:{india:[{name:"Wonder House Books",url:"https://www.amazon.in/s?k=wonder+house+baby+board+books",price:"₹150–₹350",sub:"per book",tip:"Indian publisher; board books, first words, some high-contrast; low price."},{name:"Om Books",url:"https://www.amazon.in/s?k=om+books+baby+board+books",price:"₹150–₹300",sub:"per book",tip:"Wide Indian board-book range; nursery rhymes to first concepts."},{name:"High-contrast / cloth sets",url:"https://www.amazon.in/s?k=high+contrast+baby+book+newborn",price:"₹300–₹800",sub:"per set",tip:"Black/white/red for newborn vision, or soft cloth books; binding and quality vary."}],us:[{name:"Indestructibles",url:"https://www.amazon.com/s?k=indestructibles+baby+book",price:"~$6",sub:"≈ ₹570"},{name:"Bright Baby (Priddy)",url:"https://www.amazon.com/s?k=bright+baby+priddy+books",price:"~$6",sub:"≈ ₹570"},{name:"Usborne Baby's Very First",url:"https://www.amazon.com/s?k=usborne+baby+very+first+book",price:"~$8",sub:"≈ ₹760"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"Books, not toys — sold via Amazon.in, Flipkart, and publisher sites (Wonder House, Om Books). Generic nursery-rhyme board books are everywhere; high-contrast and real-photo sets are under-served.",tiers:[{lab:"₹150–₹350 (IN):",txt:"single Indian board books (Wonder House, Om Books) — cheap, plentiful."},{lab:"₹300–₹800 (IN):",txt:"high-contrast or cloth ‘sets’ for 0–12 mo; developmental framing is rare."},{lab:"Import (IN):",txt:"Indestructibles / Priddy — durable, tear-proof, higher price."},{lab:"$5–$8/book (US):",txt:"Indestructibles, Bright Baby, Usborne — huge, well-designed range."}],gapTitle:"India gap → the opening",gap:["The generic board book is a commodity, but a developmentally-sequenced range is missing: high-contrast (newborn) → real faces/photos → first words, staged by month.","Opportunity: an own-brand baby-book line (or curated bundle) built on the science — high-contrast + real-photo + cloth — at ₹300–₹600, doubling as a content and loyalty engine."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"6-12",n:"Pull-up bar / push wagon",m:"Pull to stand · cruising",p:"Gross motor",s:[],g:["Pikler","Open-ended"],c:"Medium",r:"Gives a reason to pull up and cruise; child-powered.",mkt:{india:[{name:"Ariro — arirotoys.com",badge:"verified price",url:"https://arirotoys.com/products/traditional-push-wagon",price:"₹1,823",sub:"MRP ₹2,399",tip:"Neem + beech, PU finish; sit-to-stand wagon, holds ~25 kg. Reviews praise the finish, but check joint alignment on assembly."},{name:"Shumee — shumee.in",url:"https://www.shumee.in/products/musical-activity-walker",price:"₹2,500–₹4,000",sub:"activity walker",tip:"Wooden musical activity walker (8-in-1) — sturdy frame plus activity panels."},{name:"WoodLyra / YOUVERSE",url:"https://www.amazon.in/s?k=wooden+push+walker+nadai+vandi",price:"₹1,800–₹3,000",sub:"nadai vandi",tip:"Traditional wooden push walker; budget wooden option, QC varies."}],us:[{name:"Hape Wonder Walker",url:"https://www.amazon.com/s?k=hape+wonder+walker",price:"~$45",sub:"≈ ₹4,300"},{name:"Janod push cart",url:"https://www.amazon.com/s?k=janod+push+cart",price:"~$60",sub:"≈ ₹5,700"},{name:"Radio Flyer walker wagon",url:"https://www.amazon.com/s?k=radio+flyer+walker+wagon",price:"~$50",sub:"≈ ₹4,750"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"India's walker market is dominated by SEATED activity walkers (Babyhug, LuvLap, Mee Mee, R for Rabbit; ISI/BIS) — the developmentally-poor ‘container’ type. The child-powered wooden push wagon (Ariro, Shumee, WoodLyra) is a smaller, D2C-led niche.",tiers:[{lab:"Seated ‘walkers’ ₹1,500–₹3,500 (IN):",txt:"the big sellers — but a container that bears the child's weight; developmentally discouraged."},{lab:"₹1,800–₹2,400 (IN):",txt:"wooden push wagons — Ariro (~₹1,823), child-powered, the developmental pick."},{lab:"₹2,500–₹4,000 (IN):",txt:"activity/musical wooden walkers (Shumee) — more features, higher price."},{lab:"$40–$80 (US):",txt:"Hape, Janod, Radio Flyer — sturdy, weighted, well-QC'd wagons."}],gapTitle:"India gap → the opening",gap:["The market pushes seated ‘container’ walkers; the developmentally-right product (a child-powered push wagon) is the minority — and QC on budget wooden ones is inconsistent (tipping, misaligned joints).","Wedge: a sturdy, weighted (won't tip), well-finished wooden push wagon at ₹1,500–₹2,500 — sold on the explicit developmental case against seated walkers, with visible safety/QC proof."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+
+  {b:"12-18",n:"Shape sorter",m:"Shape matching",p:"Fine motor",s:["Cognitive"],g:["Montessori","Froebel"],c:"High",r:"Match-and-fit trains hand-eye coordination and early classification.",mkt:{india:[{name:"Shumee — shumee.in",url:"https://www.shumee.in/collections/shape-sorting-and-stacking-toys",price:"₹700–₹1,200",sub:"wooden",tip:"Wooden shape-and-number sorters, non-toxic paints; better finish than marketplace generics."},{name:"Skola",url:"https://www.amazon.in/s?k=skola+shape+sorter",price:"₹600–₹1,000",sub:"wooden",tip:"Funskool's Montessori-leaning wooden line; sold via Amazon.in and retail."},{name:"Amazon.in / Flipkart — generic",url:"https://www.amazon.in/s?k=wooden+shape+sorter+toddler",price:"₹300–₹900",sub:"TOTAM ₹899",tip:"R for Rabbit, Toyshine, TOTAM (₹899 on Flipkart); plastic from ₹300, wooden ₹500–₹900."}],us:[{name:"Melissa & Doug",url:"https://www.amazon.com/s?k=melissa+doug+shape+sorting+cube",price:"~$15",sub:"≈ ₹1,400"},{name:"Fisher-Price Baby's First Blocks",url:"https://www.amazon.com/s?k=fisher+price+baby+first+blocks",price:"~$10",sub:"≈ ₹950"},{name:"Amazon Basics",url:"https://www.amazon.com/s?k=amazon+basics+shape+sorter",price:"~$12",sub:"≈ ₹1,140"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"A commodity — sold on Amazon.in, Flipkart, FirstCry, JioMart and brand D2C. Plastic (R for Rabbit, Little's) at the low end; wooden generics mid; D2C (Shumee, Skola) at the top for finish.",tiers:[{lab:"₹300–₹500 (IN):",txt:"plastic sorters (R for Rabbit, generic) — functional, budget."},{lab:"₹500–₹900 (IN):",txt:"wooden marketplace sorters (Toyshine, TOTAM ₹899) — decent; check edges."},{lab:"₹700–₹1,200 (IN):",txt:"D2C wooden (Shumee, Skola) — smoother, safe inks, self-correcting."},{lab:"$10–$20 (US):",txt:"Melissa & Doug, Fisher-Price, Amazon Basics — cheap, safe, ubiquitous."}],gapTitle:"India gap → the opening",gap:["Commodity concept — hard to win on the idea alone. Differentiation is finish and safety: splinter-free wood, self-correcting fit, non-toxic inks.","Modest wedge: a beautifully finished, self-correcting wooden sorter at ₹400–₹600, or fold it into a curated fine-motor kit rather than selling it standalone."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"12-18",n:"Single-inset knobbed puzzles",m:"Hand-eye · pincer",p:"Fine motor",s:["Cognitive"],g:["Montessori"],c:"High",r:"The knob grip refines the pincer; slot-matching builds spatial sense.",mkt:{india:[{name:"Skola",url:"https://www.amazon.in/s?k=skola+knob+puzzle",price:"₹500–₹900",sub:"chunky knobs",tip:"Wooden inset puzzles with chunky knobs; Montessori-leaning."},{name:"Shumee — shumee.in",url:"https://www.shumee.in/search?q=knob+puzzle",price:"₹500–₹1,000",sub:"thick ply",tip:"Thicker ply, safe inks, big knobs sized for the pincer grip."},{name:"Amazon.in — generic (Toyshine, Kidology)",url:"https://www.amazon.in/s?k=wooden+knob+puzzle+toddler",price:"₹300–₹700",sub:"quality varies",tip:"Cheap ply puzzles can be thin with rough edges and ink concerns — check before buying."}],us:[{name:"Melissa & Doug",url:"https://www.amazon.com/s?k=melissa+doug+knob+puzzle",price:"~$12",sub:"≈ ₹1,140"},{name:"Adena Montessori (jumbo knob)",url:"https://www.amazon.com/s?k=adena+jumbo+knob+puzzle",price:"~$14",sub:"≈ ₹1,330"},{name:"Bigjigs / Hape",url:"https://www.amazon.com/s?k=hape+knob+puzzle",price:"~$14",sub:"≈ ₹1,330"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"Marketplaces (Amazon.in, Flipkart, FirstCry) carry cheap ply puzzles; D2C (Skola, Shumee) do the safer, thicker, chunky-knob versions.",tiers:[{lab:"₹300–₹500 (IN):",txt:"thin-ply generic puzzles — rough edges, ink concerns; check quality."},{lab:"₹500–₹900 (IN):",txt:"D2C wooden (Skola, Shumee) — thick ply, chunky knobs, safe inks."},{lab:"Premium/import (IN):",txt:"Melissa & Doug / Hape — durable, well-printed, higher price."},{lab:"$10–$16 (US):",txt:"Melissa & Doug, Adena, Bigjigs — big range, reliable quality."}],gapTitle:"India gap → the opening",gap:["The concept is covered, but the cheap end has real quality and safety issues (thin ply, rough edges, questionable inks).","Wedge: chunky-knob, thick-ply, certified-safe-ink inset puzzles at ₹400–₹600 — quality is the differentiator, sold as a graded set (1 → 3 → 5 knobs)."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"12-18",n:"Stacking rings & first blocks",m:"Seriation · building",p:"Fine motor",s:["Cognitive"],g:["Froebel","Open-ended"],c:"High",r:"Ordering by size plus first construction and spatial play.",mkt:{india:[{name:"R for Rabbit — rforrabbit.com",url:"https://rforrabbit.com/",price:"₹400–₹700",sub:"Orapple stacker",tip:"BPA-free plastic ring stackers; bright, rounded, budget-friendly."},{name:"Shumee — shumee.in",url:"https://www.shumee.in/collections/shape-sorting-and-stacking-toys",price:"₹600–₹1,000",sub:"wooden",tip:"Wooden ring stackers and first blocks; natural finish."},{name:"Amazon.in — Little's / Fisher-Price",url:"https://www.amazon.in/s?k=stacking+rings+baby",price:"₹250–₹700",sub:"plastic",tip:"Little's, Fisher-Price Rock-a-Stack; plentiful and cheap."}],us:[{name:"Fisher-Price Rock-a-Stack",url:"https://www.amazon.com/s?k=fisher+price+rock+a+stack",price:"~$9",sub:"≈ ₹860"},{name:"Melissa & Doug (wooden)",url:"https://www.amazon.com/s?k=melissa+doug+rainbow+stacker",price:"~$13",sub:"≈ ₹1,240"},{name:"Amazon Basics",url:"https://www.amazon.com/s?k=amazon+basics+stacking+rings",price:"~$10",sub:"≈ ₹950"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"A commodity across every channel; plastic dominates the low end, wooden is a small premium (Shumee, Skola). Blocks overlap with the construction category later.",tiers:[{lab:"₹250–₹500 (IN):",txt:"plastic ring stackers (Little's, R for Rabbit) — fine and cheap."},{lab:"₹500–₹700 (IN):",txt:"wooden ring stackers / first block sets — nicer materials."},{lab:"₹700–₹1,000 (IN):",txt:"D2C natural-wood stackers + blocks (Shumee) — premium finish."},{lab:"$8–$15 (US):",txt:"Fisher-Price, Melissa & Doug, Amazon Basics — ubiquitous."}],gapTitle:"India gap → the opening",gap:["Commodity — don't build the business to win it; stock it as a staple.","Only edge: a natural-wood stacker paired with open-ended first blocks at ₹500–₹700, or as part of a kit — the blocks are the piece with a longer play life."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"12-18",n:"Posting / transfer toys",m:"Voluntary release",p:"Fine motor",s:["Cognitive"],g:["Montessori"],c:"Medium",r:"Trains controlled release; repetition is how the skill is practised.",mkt:{india:[{name:"Ariro — arirotoys.com",url:"https://arirotoys.com/products/the-ultimate-permanence-box-set",price:"₹1,500–₹2,200",sub:"German beech",tip:"Coin/posting boxes in uncoated German beech — chew-safe; a progression from the ball box."},{name:"Shumee — shumee.in",url:"https://www.shumee.in/search?q=coin+box",price:"₹800–₹1,500",sub:"wooden",tip:"Wooden coin/posting boxes; natural finish, safe inks."},{name:"Amazon.in — generic wooden",url:"https://www.amazon.in/s?k=montessori+coin+box+posting",price:"₹400–₹900",sub:"quality varies",tip:"Generic wooden coin/ball boxes; check drawer fit and finish."}],us:[{name:"Adena Montessori",url:"https://www.amazon.com/s?k=adena+coin+box",price:"~$20",sub:"≈ ₹1,900"},{name:"Elite Montessori",url:"https://www.amazon.com/s?k=elite+montessori+coin+box",price:"~$22",sub:"≈ ₹2,100"},{name:"Woodtoe",url:"https://www.amazon.com/s?k=woodtoe+coin+box",price:"~$20",sub:"≈ ₹1,900"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"Same family as the object-permanence box — best-finished units are D2C (Ariro, Shumee); marketplaces carry cheaper generic ply.",tiers:[{lab:"₹400–₹900 (IN):",txt:"generic wooden coin/ball boxes; drawer fit and finish vary."},{lab:"₹800–₹1,500 (IN):",txt:"D2C wooden (Shumee) — better finish and safe inks."},{lab:"₹1,500–₹2,200 (IN):",txt:"hardwood/chew-safe (Ariro German beech) — as a permanence-box progression."},{lab:"$18–$25 (US):",txt:"Adena, Elite, Woodtoe — hardwood, certified."}],gapTitle:"India gap → the opening",gap:["Covered but bimodal on quality. A certified hardwood posting/coin box at ₹600–₹900 with a smooth drawer is thinly served.","Wedge: sell it as the next step after the ball box (ball → coin → shape), so it extends one product family rather than competing alone."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"12-18",n:"First dry pouring / transfer set",m:"Hand control · sequence",p:"Practical life",s:["Fine motor"],g:["Montessori"],c:"Medium",r:"Real transfer work builds control, focus, and independence.",mkt:{india:[{name:"Ariro — arirotoys.com",url:"https://arirotoys.com/",price:"₹500–₹1,500",sub:"practical-life",tip:"Wooden practical-life trays and transfer tools; part of a small Montessori range."},{name:"Shumee — shumee.in",url:"https://www.shumee.in/search?q=practical+life",price:"₹600–₹1,500",sub:"transfer set",tip:"Scoop / transfer / pouring sets; child-size, natural materials."},{name:"Small Montessori-kit sellers",url:"https://www.amazon.in/s?k=montessori+pouring+transfer+set",price:"₹500–₹1,200",sub:"niche",tip:"Mostly small sellers; child-size real tools (jugs, tongs, trays) are scarce."}],us:[{name:"Montessori Services / For Small Hands",url:"https://www.amazon.com/s?k=montessori+pouring+transfer+set",price:"$20–$40",sub:"≈ ₹1,900–₹3,800"},{name:"Adena Montessori",url:"https://www.amazon.com/s?k=adena+transfer+set",price:"~$25",sub:"≈ ₹2,400"},{name:"Kaplan / specialty",url:"https://www.amazon.com/s?k=practical+life+pouring+set",price:"$25–$45",sub:"≈ ₹2,400–₹4,300"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"Niche and fragmented in India — a few D2C (Ariro, Shumee) and small Montessori sellers; child-size real tools are hard to find and often improvised from kitchenware.",tiers:[{lab:"DIY (IN):",txt:"free–₹500 — small jug + tray + beans/water from the kitchen; what most parents do."},{lab:"₹500–₹1,200 (IN):",txt:"basic wooden transfer/pouring sets from D2C and small sellers."},{lab:"₹1,200–₹1,800 (IN):",txt:"fuller practical-life trays (Ariro, Shumee) with proper child-size tools."},{lab:"$20–$45 (US):",txt:"Montessori Services, For Small Hands — purpose-built, well-curated."}],gapTitle:"India gap → the opening",gap:["Big white space. Curated, child-size real pouring/transfer sets (small glass jug, tray, tongs, sponge) are rare and often improvised in India.","Opportunity: an affordable, safe, genuinely child-size pouring/transfer set at ₹500–₹900 — and a natural anchor for a practical-life kit line."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"12-18",n:"Push / pull walking toys",m:"Walking established",p:"Gross motor",s:[],g:["Pikler","Open-ended"],c:"Medium",r:"Supports the emerging gait without a seated ‘walker’ container.",mkt:{india:[{name:"Shumee — shumee.in",url:"https://www.shumee.in/search?q=pull+toy",price:"₹500–₹1,200",sub:"pull-along",tip:"Wooden pull-along animals and push toys; natural finish."},{name:"Channapatna makers",url:"https://www.amazon.in/s?k=channapatna+pull+toy",price:"₹400–₹1,000",sub:"traditional lacquer",tip:"Traditional lacquered wooden pull-alongs; natural colours, a GI-tagged craft."},{name:"Ariro — arirotoys.com",url:"https://arirotoys.com/collections/push-and-pull-wagon",price:"₹1,800–₹2,400",sub:"push wagon",tip:"Wooden push wagon (~₹1,823) for the walking stage; child-powered."}],us:[{name:"Hape / Janod pull-along",url:"https://www.amazon.com/s?k=hape+pull+along+toy",price:"~$18",sub:"≈ ₹1,700"},{name:"Melissa & Doug",url:"https://www.amazon.com/s?k=melissa+doug+pull+toy",price:"~$15",sub:"≈ ₹1,400"},{name:"Radio Flyer / Hape wagon",url:"https://www.amazon.com/s?k=hape+wonder+walker",price:"$40–$60",sub:"≈ ₹3,800–₹5,700"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"Two products here: cheap pull-along toys (marketplaces, Channapatna) and wooden push wagons (D2C). India's mainstream 'walker' shelf is still dominated by seated container walkers — not this.",tiers:[{lab:"₹400–₹1,000 (IN):",txt:"wooden pull-alongs (Channapatna, Shumee) — charming, low cost."},{lab:"₹1,800–₹2,400 (IN):",txt:"child-powered wooden push wagons (Ariro) — the developmental walking aid."},{lab:"₹2,500–₹4,000 (IN):",txt:"activity/musical wooden walkers (Shumee)."},{lab:"$15–$60 (US):",txt:"Hape, Melissa & Doug pull-alongs to Radio Flyer wagons."}],gapTitle:"India gap → the opening",gap:["Pull-alongs are a charming, under-marketed craft opportunity (Channapatna); the push-wagon gap mirrors the 6–12 note — a sturdy, weighted, well-QC'd wagon.","Wedge: a modern, safe, non-toxic pull-along (Channapatna-inspired, updated design and safety) at ₹500–₹800 — a distinctive, giftable, made-in-India story."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"12-18",n:"Practical-life starter set",m:"Independence · sequencing",p:"Practical life",s:["Fine motor","Social-emotional"],g:["Montessori"],c:"Medium",r:"Real tasks build competence, focus, and self-esteem.",mkt:{india:[{name:"Ariro — arirotoys.com",url:"https://arirotoys.com/",price:"₹800–₹3,000",sub:"Montessori kit",tip:"Wooden practical-life pieces and starter kits; no single dominant Indian brand."},{name:"Shumee — shumee.in",url:"https://www.shumee.in/search?q=practical+life",price:"₹800–₹2,500",sub:"activity set",tip:"Dressing frames, transfer and cleaning-play pieces; natural materials."},{name:"Small Montessori-kit sellers",url:"https://www.amazon.in/s?k=montessori+practical+life+kit",price:"₹1,000–₹3,000",sub:"fragmented",tip:"A scatter of small sellers; nothing like an age-staged subscription exists."}],us:[{name:"Lovevery (subscription)",url:"https://www.amazon.com/s?k=lovevery+play+kit",price:"$80+/box",sub:"≈ ₹7,600+"},{name:"Monti Kids",url:"https://www.amazon.com/s?k=monti+kids",price:"$60+/box",sub:"≈ ₹5,700+"},{name:"Montessori Services",url:"https://www.amazon.com/s?k=montessori+services+practical+life",price:"$30–$60",sub:"≈ ₹2,850–₹5,700"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"Fragmented in India — pieces from D2C (Ariro, Shumee) and small sellers, but no dominant kit brand and nothing like Lovevery's staged subscription. The US market is defined by exactly those subscription boxes.",tiers:[{lab:"₹800–₹1,500 (IN):",txt:"individual practical-life pieces (frames, trays) from D2C."},{lab:"₹1,500–₹3,000 (IN):",txt:"small 'starter kits' — but curation and staging are inconsistent."},{lab:"Subscription (IN):",txt:"effectively absent — the clearest gap in the whole 0–3 range."},{lab:"$30–$80/box (US):",txt:"Lovevery, Monti Kids — age-staged, curated, subscription-led."}],gapTitle:"India gap → the opening",gap:["The single biggest opening in this range. India has no dominant Montessori 'play-kit' brand and no age-staged subscription — the Lovevery slot is open.","Opportunity: curated, age-staged practical-life kits at ₹1,000–₹2,000/box, or a subscription — high margin, recurring revenue, strong gifting, and a real moat if the curation and quality are right."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"12-18",n:"First pretend props (realistic)",m:"Symbolic thought dawns",p:"Social-emotional",s:["Language","Cognitive"],g:["Waldorf","Open-ended"],c:"Medium",r:"First ‘pretend’ acts mark the dawn of symbolic thinking and language.",note:"Pedagogy split: Montessori keeps props realistic and minimal here; Waldorf leans open-ended.",mkt:{india:[{name:"Shumee — shumee.in",url:"https://www.shumee.in/search?q=pretend+play",price:"₹300–₹2,500",sub:"phone → kitchen",tip:"Wooden phone, cups and play-kitchen pieces; realistic and simple."},{name:"Channapatna makers",url:"https://www.amazon.in/s?k=channapatna+wooden+toys",price:"₹300–₹1,200",sub:"traditional",tip:"Traditional lacquered wooden props and dolls; natural, safe colours."},{name:"Amazon.in — generic plastic",url:"https://www.amazon.in/s?k=toy+phone+kitchen+set+toddler",price:"₹300–₹1,500",sub:"plastic",tip:"Plastic pretend props are cheap and plentiful; realism and safety vary."}],us:[{name:"Fisher-Price Chatter Telephone",url:"https://www.amazon.com/s?k=fisher+price+chatter+telephone",price:"~$12",sub:"≈ ₹1,140"},{name:"Melissa & Doug",url:"https://www.amazon.com/s?k=melissa+doug+pretend+play",price:"$15–$30",sub:"≈ ₹1,400–₹2,850"},{name:"Green Toys",url:"https://www.amazon.com/s?k=green+toys+pretend",price:"~$15",sub:"≈ ₹1,400"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"Plastic pretend props dominate the marketplaces; realistic, simple, non-toxic 'reality-first' props are a small D2C/craft niche (Shumee, Channapatna).",tiers:[{lab:"₹300–₹700 (IN):",txt:"generic plastic phones/cups — cheap; realism and safety vary."},{lab:"₹300–₹1,200 (IN):",txt:"wooden/lacquer props (Channapatna, Shumee) — simple and safe."},{lab:"₹2,000–₹5,000 (IN):",txt:"wooden play kitchens and larger sets (Shumee, imports)."},{lab:"$10–$30 (US):",txt:"Fisher-Price, Melissa & Doug, Green Toys."}],gapTitle:"India gap → the opening",gap:["The Montessori 'reality-first' angle — a real-looking (not cartoonish) phone, cup, brush — is largely empty at the affordable end.","Wedge: realistic, simple, non-toxic first-pretend props at ₹300–₹600, sold as a curated 'first pretend' set rather than one-off plastic items."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+  {b:"12-18",n:"Chunky crayons / first mark-making",m:"Grasp · mark-making",p:"Fine motor",s:["Sensory"],g:["Open-ended","Reggio"],c:"Medium",r:"The first mark is ‘I made that’ — plus early grip development.",mkt:{india:[{name:"Azafran — azafran.in",url:"https://azafran.in/collections/crayons",price:"₹300–₹600",sub:"organic block",tip:"Organic soy/coconut-wax jumbo block crayons, washable, non-toxic (made in Ahmedabad). Reviews mixed — some report melting, breaking, or staining."},{name:"dabble",url:"https://www.amazon.in/s?k=dabble+beeswax+crayons",price:"₹300–₹600",sub:"beeswax chunkies",tip:"Beeswax 'Chunkies' shaped for tiny hands; natural, non-toxic."},{name:"Faber-Castell / Doms / Crayola",url:"https://www.amazon.in/s?k=jumbo+crayons+toddler",price:"₹100–₹300",sub:"mass, washable",tip:"Mainstream jumbo/washable crayons — cheap and reliable, but not natural wax."}],us:[{name:"Crayola MyFirst",url:"https://www.amazon.com/s?k=crayola+my+first+jumbo+crayons",price:"~$6",sub:"≈ ₹570"},{name:"Honeysticks (beeswax)",url:"https://www.amazon.com/s?k=honeysticks+beeswax+crayons",price:"$12–$18",sub:"≈ ₹1,140–₹1,700"},{name:"TinyGeeks / MASSRT",url:"https://www.amazon.com/s?k=jumbo+crayons+toddlers",price:"$8–$15",sub:"≈ ₹760–₹1,400"}],usNote:"$ figures are estimates to confirm against live listings.",lives:"Mass crayons (Faber-Castell, Apsara, Doms, Crayola) own the shelves under ₹300; natural-wax D2C (Azafran, dabble) sit above but draw quality complaints. Sold on Amazon.in, Flipkart, stationery retail, and brand D2C.",tiers:[{lab:"₹100–₹300 (IN):",txt:"mainstream jumbo/washable crayons — cheap, reliable, not natural."},{lab:"₹300–₹600 (IN):",txt:"natural/organic (Azafran, dabble) — better story, but reviews flag melting/breaking/staining."},{lab:"Premium/import (IN):",txt:"Honeysticks-type beeswax — hard to find, pricey."},{lab:"$6–$18 (US):",txt:"Crayola (budget) to Honeysticks (premium beeswax)."}],gapTitle:"India gap → the opening",gap:["The natural segment has a quality problem: Azafran and similar draw complaints that they melt, break, and stain — leaving a reliability gap.","Wedge: a genuinely reliable natural (beeswax) jumbo crayon that doesn't melt or break, at ₹250–₹400 — Honeysticks-quality at an Indian price."],caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Treat all as a snapshot — verify live."}},
+
+  {b:"18-24",n:"Colour / shape sorting & matching",m:"Categorisation",p:"Cognitive",s:["Fine motor"],g:["Montessori"],c:"High",r:"Sorting is the root of logic and early maths."},
+  {b:"18-24",n:"First jigsaw / inset puzzles (2–4 pc)",m:"Spatial reasoning",p:"Cognitive",s:["Fine motor"],g:["Montessori","Open-ended"],c:"High",r:"Whole-from-parts and spatial problem-solving."},
+  {b:"18-24",n:"Large threading / lacing",m:"Bilateral coordination",p:"Fine motor",s:["Cognitive"],g:["Montessori","Open-ended"],c:"Medium",r:"Two-hand coordination plus sequencing and patterning."},
+  {b:"18-24",n:"Peg boards",m:"Pincer · patterns",p:"Fine motor",s:["Cognitive"],g:["Montessori","Froebel"],c:"Medium",r:"Pincer practice plus first patterning."},
+  {b:"18-24",n:"Playdough + simple tools",m:"Hand strength · sensory",p:"Fine motor",s:["Sensory","Creative"],g:["Open-ended"],c:"High",r:"Squeeze and roll build hand strength; open-ended creation.",note:"Age-safe formulation."},
+  {b:"18-24",n:"Sensory bins & tactile play",m:"Sensory discrimination",p:"Sensory",s:["Fine motor","Language"],g:["Reggio","Open-ended"],c:"Medium",r:"Rich sensory input plus scoop-and-pour and naming vocabulary.",note:"Supervised."},
+  {b:"18-24",n:"Realistic practical-life tools",m:"Competence · participation",p:"Practical life",s:["Gross motor","Fine motor"],g:["Montessori"],c:"Medium",r:"Doing real work channels autonomy and builds coordination."},
+  {b:"18-24",n:"Doll & care play",m:"Empathy · nurturing",p:"Social-emotional",s:["Language"],g:["Waldorf","Open-ended"],c:"Medium",r:"Caring for a doll rehearses empathy and narrative language."},
+  {b:"18-24",n:"Balance board / wobble board",m:"Balance · vestibular",p:"Gross motor",s:["Sensory"],g:["Pikler","Open-ended"],c:"High",r:"Vestibular and core control underpin later motor skill.",note:"Stability and edge safety."},
+  {b:"18-24",n:"Pikler triangle / low climbing arch",m:"Climbing · motor planning",p:"Gross motor",s:["Cognitive"],g:["Pikler","Anji"],c:"High",r:"Self-chosen climbing builds strength, planning, and confidence — a flagship of the movement range, gated by real safety engineering.",note:"Structural safety critical; managed risk.",mkt:{
+    india:[
+      {name:"Curious Cub — curiouscub.in",url:"https://www.curiouscub.in/products/pinkler-triangle",price:"₹9,999+",sub:"to ₹39,999",tip:"Certified birch ply & beechwood. Base triangle ₹9,999; transformable sets up to ₹39,999; play-tent add-on +₹16,799."},
+      {name:"Bloon Toys — bloontoys.com",badge:"most relevant",url:"https://bloontoys.com/collections/bloon-pikler-collection",price:"₹10,450",sub:"MAX set ₹21,950",tip:"Made in India since 2018. Modular MINI → MAX system (balance boards, swings, rings); extender ₹11,500. 1-year warranty + repair; finish widely praised."},
+      {name:"Ariro Toys — arirotoys.com",url:"https://arirotoys.com/products/pikler-triangle-semi-colored",price:"₹12,759",sub:"neem wood",tip:"Neem and beech wood; foldable; holds ~40 kg per rod. Also sold on JioMart."},
+      {name:"Shumee — shumee.in",url:"https://www.shumee.in/products/wooden-rainbow-pikler-triangle",price:"~₹16k–19k",sub:"Amazon.in ~₹18,999",tip:"ASTM + EN71 certified. Natural wood; holds ~60 kg. Rated 4.8★ across 878 reviews."}
+    ],
+    us:[
+      {name:"aiwo — 7-in-1 set",url:"https://www.amazon.com/s?k=pikler+triangle+set+ASTM+certified",price:"~$120",sub:"≈ ₹11,400"},
+      {name:"bbgroundgrm — 5-in-1, ramp + arch",url:"https://www.amazon.com/s?k=pikler+triangle+foldable+ramp+arch",price:"~$95",sub:"≈ ₹9,000"},
+      {name:"Generic 3-in-1 with slide",url:"https://www.amazon.com/s?k=pikler+triangle+with+slide",price:"~$70",sub:"≈ ₹6,650"}
+    ],
+    usNote:"$ figures are estimates to confirm against live listings.",
+    lives:"brand-owned D2C stores (bloontoys.com, curiouscub.in, arirotoys.com, shumee.in) — usually the primary channel — plus Amazon.in, marketplaces like JioMart and Flipkart, and an active resale market (used units around ₹5,000). An Amazon-only scan misses most of the serious Indian competition — Bloon is the clearest example.",
+    tiers:[
+      {lab:"Below ₹8k (IN):",txt:"mostly unbranded, thin dowels, often fixed (non-folding), no stated safety standard — risky."},
+      {lab:"₹10k–13k (IN):",txt:"the contested core — Curious Cub (₹9,999), Bloon MINI (₹10,450, modular + warranty), Ariro (₹12,759). Design-led, made in India, good finish."},
+      {lab:"₹16k–24k (IN):",txt:"certified / premium & transformable — Shumee (ASTM + EN71, 4.8★/878), Bloon MAX (₹21,950), Curious Cub sets to ₹39,999."},
+      {lab:"$70–$160 (US):",txt:"foldable, modular, frequently ASTM F963 / CPSIA certified, huge review base — with occasional QC misses."}
+    ],
+    gapTitle:"India gap → the opening (revised)",
+    gap:[
+      'With Bloon in view, the ~₹10k tier is more contested than it first looked: Bloon runs a modular MINI → MAX system with a 1-year warranty and repair, and Curious Cub starts at ₹9,999. "Well-designed mid-market" alone is not open ground.',
+      "The real white space is narrower and sharper: a certified, genuinely fold-flat, apartment-small triangle at ₹4,500–₹7,000 — below all of them — or a distinct wedge (ultra-compact footprint, certification-forward messaging, or a rent-to-own / buy-back model given the live resale demand). Pick the wedge deliberately rather than competing head-on where Bloon and Curious Cub are already strong."
+    ],
+    caveat:"Prices from brand stores and Amazon listings seen late Jun 2026; US-dollar prices indicative, converted at ≈ ₹95 per US dollar. Bloon page prices varied slightly (MINI ₹10,450–₹11,550) — treat all as a snapshot; verify live."
+  }},
+  {b:"18-24",n:"Ride-on push toy",m:"Leg power · balance",p:"Gross motor",s:[],g:["Open-ended"],c:"Medium",r:"Propelling builds leg strength and balance."},
+  {b:"18-24",n:"Feelings / emotions materials",m:"Emotional vocabulary",p:"Social-emotional",s:["Language"],g:["Open-ended","HighScope"],c:"Medium",r:"Naming feelings with an adult seeds later self-regulation."},
+  {b:"18-24",n:"First-concept books",m:"Vocabulary · concepts",p:"Language",s:["Cognitive"],g:["Open-ended"],c:"High",r:"Concept vocabulary plus interactive reading."},
+
+  {b:"2-3",n:"Puzzles (6–12 pc)",m:"Spatial reasoning",p:"Cognitive",s:["Fine motor"],g:["Montessori","Open-ended"],c:"High",r:"Harder whole-from-parts builds reasoning and focus."},
+  {b:"2-3",n:"Classification / sorting sets",m:"Multi-attribute logic",p:"Cognitive",s:[],g:["Montessori"],c:"High",r:"Grouping by attributes is a maths and logic foundation."},
+  {b:"2-3",n:"Matching & memory games",m:"Memory · turn-taking",p:"Cognitive",s:["Social-emotional"],g:["Open-ended","HighScope"],c:"Medium",r:"Working memory plus first rule-following with a partner."},
+  {b:"2-3",n:"First sequencing & pattern",m:"Logic · ordering",p:"Cognitive",s:["Fine motor"],g:["Montessori","Froebel"],c:"Medium",r:"Sequencing and patterning are pre-maths reasoning."},
+  {b:"2-3",n:"Safety scissors + guided cutting",m:"Tool use",p:"Fine motor",s:["Practical life"],g:["Montessori"],c:"Medium",r:"Cutting builds hand strength and tool control.",note:"Supervised."},
+  {b:"2-3",n:"Rich pretend / role-play",m:"Symbolic play · perspective",p:"Social-emotional",s:["Language","Cognitive"],g:["Waldorf","Reggio"],c:"High",r:"Cooperative pretend trains language, executive function, and social cognition.",note:"Pedagogy split vs Montessori reality-first."},
+  {b:"2-3",n:"Small-world play",m:"Narrative · symbolic",p:"Social-emotional",s:["Language","Cognitive"],g:["Reggio","Open-ended"],c:"High",r:"Miniature worlds build storytelling and planning."},
+  {b:"2-3",n:"Cooperative first games",m:"Turn-taking · self-regulation",p:"Social-emotional",s:["Cognitive"],g:["Open-ended","HighScope"],c:"Medium",r:"A win-together format suits fragile self-regulation."},
+  {b:"2-3",n:"Balance / climbing progression",m:"Balance · motor planning",p:"Gross motor",s:["Cognitive"],g:["Pikler","Anji"],c:"High",r:"Graded challenge sustains motor and confidence gains.",note:"Managed risk; safety-gated."},
+  {b:"2-3",n:"SEL storybooks + calm-down tools",m:"Emotional regulation",p:"Social-emotional",s:["Language"],g:["Open-ended"],c:"Medium",r:"Story plus tools give a shared language for big feelings."},
+  {b:"2-3",n:"Rhyme & sound-play materials",m:"Pre-phonological awareness",p:"Language",s:["Cognitive"],g:["Open-ended","Waldorf"],c:"Medium",r:"Rhyme and sound awareness are the seed of reading."},
+
+  {b:"3-4",n:"Pre-literacy set (tactile letters)",m:"Phonological awareness",p:"Language",s:["Fine motor"],g:["Montessori","Academic"],c:"High",r:"Multi-sensory letters link sound to symbol — a strong reading predictor.",note:"Offer a play / oral-language alternative too."},
+  {b:"3-4",n:"Picture books & first storybooks",m:"Vocabulary · narrative",p:"Language",s:["Social-emotional"],g:["Open-ended"],c:"High",r:"Story structure, vocabulary, and shared reading."},
+  {b:"3-4",n:"Early-maths manipulatives",m:"Number sense",p:"Cognitive",s:["Fine motor"],g:["Montessori","Froebel"],c:"High",r:"Concrete quantity builds true number sense before symbols."},
+  {b:"3-4",n:"Puzzles (12–24 pc)",m:"Spatial · persistence",p:"Cognitive",s:["Fine motor"],g:["Open-ended"],c:"High",r:"Sustained spatial problem-solving."},
+  {b:"3-4",n:"Logic & sequencing / first games",m:"Reasoning · executive function",p:"Cognitive",s:["Social-emotional"],g:["HighScope","Open-ended"],c:"Medium",r:"Rules plus planning train working memory and inhibition."},
+  {b:"3-4",n:"Construction sets",m:"Spatial · collaboration",p:"Cognitive",s:["Fine motor","Social-emotional"],g:["Froebel","Open-ended"],c:"High",r:"Open-ended building is spatial, maths, and teamwork; it grows with the child.",note:"Magnet-safety compliance."},
+  {b:"3-4",n:"Open-ended art & creative",m:"Expression",p:"Creative",s:["Cognitive","Language"],g:["Reggio"],c:"Medium",r:"Multiple media let children express and represent thinking.",note:"Supervised."},
+  {b:"3-4",n:"Role-play & dress-up",m:"Cooperative pretend",p:"Social-emotional",s:["Language","Cognitive"],g:["Waldorf","Reggio"],c:"High",r:"Role play deepens social cognition and narrative.",note:"Pedagogy split vs Montessori."},
+  {b:"3-4",n:"Fine-motor pre-writing",m:"Pencil control · focus",p:"Fine motor",s:["Cognitive"],g:["Montessori"],c:"Medium",r:"Builds grip, control, and concentration for writing."},
+
+  {b:"4-6",n:"Structured literacy",m:"Decoding · early writing",p:"Language",s:["Fine motor"],g:["Montessori","Academic"],c:"High",r:"Systematic sound-blending leads to reading (for early-academic markets).",note:"Pair with a delayed-academics line."},
+  {b:"4-6",n:"Oral-language + story + play line",m:"Oral language · narrative",p:"Language",s:["Social-emotional"],g:["Waldorf","Open-ended"],c:"Medium",r:"Rich talk and story now, formal reading later (Nordic and Waldorf)."},
+  {b:"4-6",n:"Early-maths & logic",m:"Operations · reasoning",p:"Cognitive",s:["Fine motor"],g:["Montessori","Froebel","Academic"],c:"High",r:"Concrete operations and spatial logic before abstraction."},
+  {b:"4-6",n:"STEM & simple coding / robotics",m:"Problem-solving · sequencing",p:"Cognitive",s:["Fine motor"],g:["Open-ended","Academic"],c:"Medium",r:"Debugging and sequencing are logic plus persistence.",note:"Prefer screen-free / tactile coding."},
+  {b:"4-6",n:"Advanced construction / engineering",m:"Engineering · cause-effect",p:"Cognitive",s:["Fine motor"],g:["Froebel","Open-ended"],c:"High",r:"Systems-building is applied maths and science plus persistence."},
+  {b:"4-6",n:"Games line (cooperative + strategy)",m:"Self-regulation · strategy",p:"Social-emotional",s:["Cognitive"],g:["Open-ended","HighScope"],c:"High",r:"Rule-based play trains executive function and social skills — maths in disguise."},
+  {b:"4-6",n:"Creative / maker",m:"Expression · applied science",p:"Creative",s:["Cognitive"],g:["Reggio","Open-ended"],c:"Medium",r:"Making and investigating build skill, focus, and curiosity.",note:"Supervised."},
+  {b:"4-6",n:"Gross-motor / outdoor",m:"Coordination · managed risk",p:"Gross motor",s:["Social-emotional"],g:["Anji","Open-ended"],c:"Medium",r:"Big movement and risky play build skill, confidence, and regulation.",note:"Safety-gated."},
+  {b:"4-6",n:"Knowledge & chapter-adjacent books",m:"Reading · knowledge",p:"Language",s:["Cognitive"],g:["Open-ended"],c:"High",r:"Grows the content relationship into independent reading."}
+];
+
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const app = document.getElementById("app");
+const state = {q:"", band:"", domain:"", pedagogy:"", conv:""};
+
+function haystack(p){
+  let base = (p.n+" "+p.r+" "+p.m+" "+p.p+" "+p.s.join(" ")+" "+p.g.join(" ")+" "+p.c);
+  if(p.mkt){ base += " "+p.mkt.india.map(b=>b.name).join(" ")+" "+p.mkt.us.map(b=>b.name).join(" "); }
+  return base.toLowerCase();
+}
+
+function matches(p){
+  if(state.q && haystack(p).indexOf(state.q) === -1) return false;
+  if(state.band && p.b !== state.band) return false;
+  if(state.domain && p.p !== state.domain && p.s.indexOf(state.domain) === -1) return false;
+  if(state.pedagogy && p.g.indexOf(state.pedagogy) === -1) return false;
+  if(state.conv && p.c !== state.conv) return false;
+  return true;
+}
+
+function mktToggle(){
+  return '<button class="mkt-toggle" type="button" aria-expanded="false">'
+    + '<span class="mt-title">Market — India lens</span>'
+    + '<span class="mt-pill">Indicative · verify live</span>'
+    + '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>'
+    + '</button>';
+}
+
+function mktHTML(m){
+  const india = m.india.map(b =>
+    '<div class="brow" tabindex="0">'
+    + '<div class="brow-main"><a href="'+b.url+'" target="_blank" rel="noopener">'+esc(b.name)+'</a>'
+      + (b.badge ? '<span class="badge">'+esc(b.badge)+'</span>' : '')+'</div>'
+    + '<div class="brow-price"><b>'+esc(b.price)+'</b>'+(b.sub ? '<span class="sub">'+esc(b.sub)+'</span>' : '')+'</div>'
+    + '<div class="tip">'+esc(b.tip)+'</div>'
+    + '</div>').join("");
+  const us = m.us.map(b =>
+    '<div class="brow">'
+    + '<div class="brow-main"><a href="'+b.url+'" target="_blank" rel="noopener">'+esc(b.name)+'</a></div>'
+    + '<div class="brow-price"><b>'+esc(b.price)+'</b>'+(b.sub ? '<span class="sub">'+esc(b.sub)+'</span>' : '')+'</div>'
+    + '</div>').join("");
+  const tiers = m.tiers.map(t => '<div class="tier"><span class="tier-lab">'+esc(t.lab)+'</span> '+esc(t.txt)+'</div>').join("");
+  const gap = m.gap.map(x => '<p>'+esc(x)+'</p>').join("");
+  return '<div class="mkt">'
+    + '<div class="mkt-sub">India — homegrown brands (own D2C stores)</div>'
+    + '<div class="brand-list">'+india+'</div>'
+    + '<div class="mkt-hint">Hover a brand for certification, materials, and range.</div>'
+    + '<div class="mkt-sub">United States — Amazon.com</div>'
+    + '<div class="brand-list">'+us+'</div>'
+    + '<div class="mkt-hint">'+esc(m.usNote)+'</div>'
+    + '<div class="mkt-note"><b>Where the full competition lives:</b> '+esc(m.lives)+'</div>'
+    + '<div class="mkt-sub">Quality vs price — where each tier sits</div>'
+    + '<div class="tiers">'+tiers+'</div>'
+    + '<div class="gapbox"><div class="gap-title">'+esc(m.gapTitle)+'</div>'+gap+'</div>'
+    + '<div class="mkt-caveat">'+esc(m.caveat)+'</div>'
+    + '</div>';
+}
+
+function cardHTML(p, expanded){
+  const doms = '<span class="chip c-dom">'+esc(p.p)+'</span>' + p.s.map(d=>'<span class="chip c-dom2">'+esc(d)+'</span>').join("");
+  const peds = p.g.map(x=>'<span class="chip c-ped">'+esc(x)+'</span>').join("");
+  const conv = '<span class="c-conv '+(p.c==="High"?"c-hi":"c-med")+'">'+esc(p.c)+'</span>';
+  const note = p.note ? '<div class="note">'+esc(p.note)+'</div>' : "";
+  const mkt = (expanded && p.mkt) ? (mktToggle() + mktHTML(p.mkt)) : "";
+  return '<article class="card'+((expanded && p.mkt) ? ' card-dd' : '')+'">'
+    + '<div class="chead"><div class="pname">'+esc(p.n)+'</div>'+conv+'</div>'
+    + '<span class="chip c-mile">'+esc(p.m)+'</span>'
+    + '<div class="rationale">'+esc(p.r)+'</div>'
+    + '<div class="tagrow">'+doms+'</div>'
+    + '<div class="tagrow">'+peds+'</div>'
+    + note
+    + mkt
+    + '</article>';
+}
+
+function render(){
+  let total = 0, html = "";
+  const featured = P.filter(p => p.mkt && matches(p));
+  if(featured.length){
+    html += '<section class="band featured">'
+      + '<div class="bh"><span class="age">Deep dive — market research</span><span class="rule"></span><span class="bcount">'+featured.length+'</span></div>'
+      + '<p class="bwin">Researched in depth: India vs US pricing, the homegrown D2C brands that own each category, and where the real gap sits. Each product also keeps its place in its developmental band below.</p>'
+      + '<div class="dd-grid">'+featured.map(p => cardHTML(p, true)).join("")+'</div>'
+      + '</section>';
+  }
+  BANDS.forEach(band => {
+    const items = P.filter(p => p.b === band.k && matches(p));
+    total += items.length;
+    if(items.length === 0) return;
+    html += '<section class="band">'
+      + '<div class="bh"><span class="age">'+band.age+'</span><span class="rule"></span><span class="bcount">'+items.length+'</span></div>'
+      + '<p class="bwin">'+band.win+'</p>'
+      + '<div class="grid">'+items.map(p => cardHTML(p)).join("")+'</div>'
+      + '</section>';
+  });
+  if(total === 0){
+    html = '<div class="empty">No products match those filters. <button class="ghost" id="reset2">Clear filters</button></div>';
+  }
+  app.innerHTML = html;
+  document.getElementById("countOut").textContent = total + " of " + P.length + " products";
+  const r2 = document.getElementById("reset2");
+  if(r2) r2.addEventListener("click", resetAll);
+}
+
+function resetAll(){
+  state.q = ""; state.band = ""; state.domain = ""; state.pedagogy = ""; state.conv = "";
+  document.getElementById("q").value = "";
+  document.getElementById("ageband").value = "";
+  document.getElementById("domain").value = "";
+  document.getElementById("pedagogy").value = "";
+  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.conv === ""));
+  render();
+}
+
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+document.getElementById("ageband").addEventListener("change", e => { state.band = e.target.value; render(); });
+document.getElementById("domain").addEventListener("change", e => { state.domain = e.target.value; render(); });
+document.getElementById("pedagogy").addEventListener("change", e => { state.pedagogy = e.target.value; render(); });
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".seg button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); state.conv = b.dataset.conv; render();
+}));
+document.getElementById("reset").addEventListener("click", resetAll);
+
+app.addEventListener("click", e => {
+  const t = e.target.closest(".mkt-toggle");
+  if(!t) return;
+  const card = t.closest(".card");
+  const open = card.classList.toggle("open");
+  t.setAttribute("aria-expanded", open ? "true" : "false");
+});
+
+const themeBtn = document.getElementById("theme");
+const themeLabel = document.getElementById("theme-label");
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  themeLabel.textContent = t === "dark" ? "Light" : "Dark";
+  try { localStorage.setItem("pfm-theme", t); } catch(e){}
+}
+let saved = "light";
+try { saved = localStorage.getItem("pfm-theme") || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch(e){}
+applyTheme(saved);
+themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+render();
+</script>
+</body>
+</html>
